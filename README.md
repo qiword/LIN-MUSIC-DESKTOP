@@ -95,6 +95,15 @@ flatpak run cn.toside.music.desktop
 
 打包脚本、清单与启动器位于 `tools/flatpak/`。
 
+## 发布 Release
+
+推送 `v*` tag 会自动触发 GitHub Actions 构建并创建 GitHub Release（上传 `lx-selfrender` 与 Flatpak 包）：
+
+```sh
+git tag v2.12.7
+git push origin v2.12.7
+```
+
 ## 目录结构
 
 ```
