@@ -1,0 +1,18 @@
+#!/bin/sh
+# Flatpak 启动器：将宿主字体目录链接到应用数据目录，供字体扫描使用。
+#
+# Flatpak 把宿主字体挂在 /run/host/fonts，而应用字体扫描未启用 fontconfig，
+# 只扫描 /usr/share/fonts 与 $XDG_DATA_HOME/fonts。这里把宿主字体目录链到
+# 应用自己的 data/fonts，使中文等宿主字体可用。
+if [ -d /run/host/fonts ]; then
+    data_home="${XDG_DATA_HOME:-}"
+    if [ -z "$data_home" ] || [ ! -w "$data_home" ]; then
+        data_home="${HOME}/.var/app/cn.toside.music.desktop/data"
+    fi
+    mkdir -p "$data_home" 2>/dev/null || true
+    fonts_dir="$data_home/fonts"
+    if [ ! -e "$fonts_dir" ] && [ ! -L "$fonts_dir" ]; then
+        ln -s /run/host/fonts "$fonts_dir" 2>/dev/null || true
+    fi
+fi
+exec /app/bin/lx-selfrender "$@"

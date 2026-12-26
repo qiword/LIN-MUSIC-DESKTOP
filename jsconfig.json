@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "rootDir": "./",
+    "paths": {
+      "@main/*": ["./src-ui/main/*"],
+      "@renderer/*": ["./src-ui/renderer/*"],
+      "@lyric/*": ["./src-ui/renderer-lyric/*"],
+      "@static/*": ["./src-ui/static/*"],
+      "@common/*": ["./src-ui/common/*"],
+    }
+  },
+  "vueCompilerOptions": {
+    "plugins": [
+      "@vue/language-plugin-pug"
+    ]
+  },
+  "exclude": ["node_modules", "build", "dist"]
+}

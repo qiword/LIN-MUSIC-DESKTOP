@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/zenith-runtime",
+]
+# selfrender 使用自己的独立 workspace；third_party/stylo 是独立嵌套 workspace。
+exclude = ["selfrender", "third_party/stylo"]

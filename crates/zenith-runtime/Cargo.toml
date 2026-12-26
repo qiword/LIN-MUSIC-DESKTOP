@@ -1,0 +1,62 @@
+[package]
+name = "zenith-runtime"
+version = "0.0.0"
+edition = "2024"
+license = "MPL-2.0"
+publish = false
+description = "Zenith self-rendering UI runtime core"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+todo = "deny"
+unimplemented = "deny"
+panic = "deny"
+unreachable = "deny"
+dbg_macro = "deny"
+mem_forget = "deny"
+large_enum_variant = "deny"
+large_futures = "deny"
+clone_on_ref_ptr = "deny"
+vec_init_then_push = "deny"
+needless_collect = "deny"
+unnecessary_to_owned = "deny"
+let_underscore_must_use = "deny"
+undocumented_unsafe_blocks = "warn"
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "warn"
+
+[features]
+# 默认关闭；LIN-MUSIC-DESKTOP 的 selfrender 在 Linux/Wayland 下启用。
+wgpu-compose = ["dep:wgpu", "dep:gbm", "dep:pollster", "dep:ash", "dep:khronos-egl"]
+
+[dependencies]
+stylo = { path = "../../third_party/stylo/style" }
+stylo-traits = { package = "stylo_traits", path = "../../third_party/stylo/style_traits" }
+stylo_static_prefs = { path = "../../third_party/stylo/stylo_static_prefs" }
+selectors = { path = "../../third_party/stylo/selectors" }
+html5ever = "0.40.1"
+xml5ever = "0.40.0"
+url = "2.5"
+webrender = "0.70.1"
+webrender_api = "0.70"
+gleam = "0.15"
+euclid = "0.22"
+rquickjs = { version = "0.15", features = ["loader"] }
+serde_json = "1"
+fontdb = "0.24"
+rustybuzz = "0.20"
+swash = "0.2"
+taffy = { version = "0.15", features = ["parse"] }
+png = "0.18"
+clru = "0.6"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+resvg = { version = "0.50", default-features = false }
+pollster = { version = "1", optional = true }
+wgpu = { version = "30.0.2", features = ["vulkan"], optional = true }
+ash = { version = "0.38", optional = true }
+gbm = { version = "0.18", optional = true }
+khronos-egl = { version = "6", features = ["dynamic"], optional = true }

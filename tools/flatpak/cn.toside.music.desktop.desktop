@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Lin Music
+Name[en]=Lin Music
+GenericName=Music Player
+GenericName[en]=Music Player
+Comment=音乐搜索与播放工具
+Comment[en]=Music search and player
+Exec=lx-music
+Icon=cn.toside.music.desktop
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupNotify=true

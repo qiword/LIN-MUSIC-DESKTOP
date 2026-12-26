@@ -1,0 +1,173 @@
+// 紧凑风格列表共用样式（全局类名，与 base-virtualized-list 的
+// .list / .list-item 配套）。搜索、歌单详情、排行榜三处共用这一份，
+// 避免各页面各写一套导致风格漂移。
+//
+// 使用方：material-online-list 传 variant="compact" 时渲染对应的 .compact-thead /
+// .compact-item 结构；本文件只负责样式。
+@import './layout.less';
+
+.thead.compact-thead {
+  border-bottom: none;
+  padding-right: 0;
+  .compact-head {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    padding: 0 24px 10px 32px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-search-muted);
+  }
+  .compact-head-name {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .compact-head-singer {
+    flex: 0 0 27%;
+  }
+  .compact-head-album {
+    flex: 0 0 28%;
+  }
+  // 序号/时长列：排行榜/搜索/详情不用；「我的列表」等带序号和时长的列表使用。
+  .compact-head-num {
+    flex: 0 0 7%;
+    text-align: center;
+  }
+  .compact-head-time {
+    flex: 0 0 9%;
+    text-align: right;
+  }
+}
+
+.list .list-item.compact-item {
+  // 左右留出 12px 边距，悬停/选中高亮带 8px 圆角胶囊效果；
+  // 内边距相应减少 12px，使文字列与表头保持完全对齐。
+  box-sizing: border-box;
+  margin: 0 12px;
+  padding: 0 12px 0 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  // 序号/时长列（与表头对应）。
+  .compact-num {
+    flex: 0 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .compact-time {
+    flex: 0 0 9%;
+    text-align: right;
+    color: var(--color-search-muted);
+  }
+  color: var(--color-search-row-font);
+  // 悬停高亮使用主题浅绿，与菜单项/左栏胶囊/其他列表行悬停保持一致
+  &:hover {
+    background-color: var(--color-primary-background);
+    .compact-actions {
+      display: flex;
+    }
+  }
+  // 当前播放/选中的歌曲：整行文字用主题色高亮。
+  &.playing {
+    color: var(--color-primary);
+    .compact-time {
+      color: var(--color-primary);
+    }
+  }
+  .compact-cell {
+    min-width: 0;
+    box-sizing: border-box;
+    .mixin-ellipsis-1();
+  }
+  .compact-name {
+    flex: 1 1 0;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    min-width: 0;
+  }
+  .compact-title {
+    min-width: 0;
+    .mixin-ellipsis-1();
+  }
+  .compact-singer {
+    flex: 0 0 27%;
+  }
+  .compact-album {
+    flex: 0 0 28%;
+  }
+  .compact-heart {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0 12px 0 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--color-search-heart);
+    cursor: pointer;
+    outline: none;
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+    &:hover {
+      color: var(--color-search-heart-active);
+    }
+    &.active {
+      color: var(--color-search-heart-active);
+    }
+  }
+  .compact-badge {
+    flex: none;
+    margin-left: 6px;
+    padding: 1px 4px;
+    font-size: 11px;
+    line-height: 14px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+  .compact-badge-sq {
+    color: var(--color-search-badge-sq);
+  }
+  .compact-badge-hq {
+    color: var(--color-search-badge-hq);
+  }
+  .compact-badge-src {
+    color: var(--color-search-badge-src);
+  }
+  .compact-actions {
+    flex: none;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    margin-right: 12px;
+  }
+  .compact-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-search-action);
+    cursor: pointer;
+    outline: none;
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+    &:hover {
+      color: var(--color-primary);
+      background-color: var(--color-primary-background-hover);
+    }
+  }
+}

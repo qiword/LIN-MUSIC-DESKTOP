@@ -1,0 +1,11 @@
+[package]
+name = "lx-servo-poc"
+version = "0.1.0"
+edition = "2021"
+description = "POC: 用 zenith-runtime::ServoEngine 加载 lx-music-desktop 的 Vue 产物"
+
+# 独立 workspace，不进入 zenithvm 根 workspace（避免动主 Cargo.lock）。
+[workspace]
+
+[dependencies]
+zenith-runtime = { path = "../../../crates/zenith-runtime" }
