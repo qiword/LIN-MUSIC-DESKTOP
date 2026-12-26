@@ -126,6 +126,10 @@ dist/         前端构建产物
 - 上游项目：[LX Music Desktop（洛雪音乐助手）](https://github.com/lyswhut/lx-music-desktop)；上游文档：[桌面版常见问题](https://lyswhut.github.io/lx-music-doc/desktop/faq)、[音乐播放列表机制](https://lyswhut.github.io/lx-music-doc/desktop/faq/playlist)、[可用的鼠标、键盘快捷操作](https://lyswhut.github.io/lx-music-doc/desktop/faq/hotkey)。
 - 视频接口/请求头约定参考 [bilibili-linux](https://github.com/msojocs/bilibili-linux)。
 
+## AI 辅助声明
+
+本项目在开发过程中使用了 AI 辅助工具参与代码编写、重构、界面样式调整与文档撰写。所有由 AI 生成或辅助修改的内容均经过人工审查、构建与测试后合入项目；AI 工具不参与项目决策，也不对使用本项目产生的任何后果承担责任。项目的最终解释、维护与版权归属以项目作者为准。
+
 ## 项目协议
 
 本项目基于 [Apache License 2.0](./LICENSE) 许可证发行，以下协议沿用自上游项目，是对于 Apache License 2.0 的补充，如有冲突，以以下协议为准。
